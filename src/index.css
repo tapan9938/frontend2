@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border m-0 p-0;
+  }
+
+  body {
+    @apply bg-gradient-section bg-fixed text-white min-h-screen overflow-x-hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-8 py-3 rounded-full font-semibold text-base cursor-pointer transition-all duration-300 inline-block;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/40;
+  }
+
+  .btn-primary:hover {
+    @apply -translate-y-1 shadow-xl shadow-pink-500/60;
+  }
+
+  .btn-secondary {
+    @apply bg-gradient-to-br from-dark-800 to-dark-900 text-white border-2 border-purple-600 shadow-lg shadow-purple-600/30;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-gradient-to-br from-purple-600 to-pink-500 -translate-y-1 shadow-xl shadow-pink-500/40;
+  }
+
+  .section-title {
+    @apply text-4xl font-bold text-center mb-12 relative;
+  }
+
+  .section-title::after {
+    @apply absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full;
+    content: '';
+    box-shadow: 0 2px 10px rgba(233, 30, 99, 0.5);
+  }
+}
+
+@layer utilities {
+  .animate-fadeInUp {
+    animation: slideInUp 0.6s ease-out;
+  }
+}
