@@ -6,6 +6,9 @@ const Certificates = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [loading, setLoading] = useState(true);
 
+  // Backend URL - Change to your Render backend
+  const BACKEND_URL = 'https://back2-jnqv.onrender.com';
+
   useEffect(() => {
     loadCertificates();
   }, []);
@@ -115,7 +118,7 @@ const Certificates = () => {
           {/* View & Download Buttons */}
           <div className="flex gap-2">
             <a
-              href={`http://localhost:5000${cert.filepath}`}
+              href={`${BACKEND_URL}${cert.filepath}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white font-semibold py-2.5 px-3 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/50 hover:-translate-y-0.5 text-center flex items-center justify-center gap-1.5 text-sm"
@@ -124,7 +127,7 @@ const Certificates = () => {
               <span>Details</span>
             </a>
             <a
-              href={`http://localhost:5000${cert.filepath}`}
+              href={`${BACKEND_URL}${cert.filepath}`}
               download
               className="flex-1 bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white font-semibold py-2.5 px-3 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-gray-500/50 hover:-translate-y-0.5 text-center flex items-center justify-center gap-1.5 text-sm"
             >
@@ -179,7 +182,7 @@ const Certificates = () => {
         {/* Action Buttons */}
         <div className="flex gap-3">
           <a
-            href={`http://localhost:5000${cert.filepath}`}
+            href={`${BACKEND_URL}${cert.filepath}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-pink-500/50 hover:-translate-y-1 text-center flex items-center justify-center gap-2"
@@ -188,7 +191,7 @@ const Certificates = () => {
             <span>View</span>
           </a>
           <a
-            href={`http://localhost:5000${cert.filepath}`}
+            href={`${BACKEND_URL}${cert.filepath}`}
             download
             className="flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/50 hover:-translate-y-1 text-center flex items-center justify-center gap-2"
           >
